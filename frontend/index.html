@@ -1,12 +1,43 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blinkit Inventory System</title>
+    <title>Register</title>
+    <link rel="stylesheet" href="./css/register.css">
     <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-    <h1>Blinkit Inventory System</h1>
+    <h1>Create Account</h1>
+    <div class="parent">
+        <form class="vertical_form" method="post" id="registeration_form">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            <label for="email_id">Email Id:</label>
+            <input type="email" id="email_id" name="email" required>
+            <label for="phone_n">Phone Number:</label>
+            <input type="tel" id="phone_n" name="phone" required>
+            <label for="pass">Password:</label>
+            <input type="password" id="pass" name="password" required>
+            <label for="address">Address:</label>
+            <textarea name="address" id="address"
+                placeholder="Enter your complete address here"
+                required></textarea>
+            <div class="button_group">
+                <button type="submit" class="submit_btn">
+                    Create Account
+                </button>
+                <button type="reset" class="reset_btn">
+                    Reset
+                </button>
+            </div>
+        </form>
+        <h2>Already a user??</h2>
+        <a href="./login.html">Login</a>
+    </div>
+
+    <!-- Adding the java script file!! -->
+    <script src="./js/main.js"></script>
 </body>
 </html>

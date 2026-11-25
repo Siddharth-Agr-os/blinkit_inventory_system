@@ -1,0 +1,138 @@
+/* Reset default spacing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styling and centering */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #f4f4f4;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+/* Main heading */
+h1 {
+    margin-bottom: 25px;
+    color: #333;
+    text-align: center;
+}
+
+/* Login container */
+.parent {
+    background-color: white;
+    padding: 35px;
+    width: 400px;
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Form layout */
+.vertical_form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Labels */
+.vertical_form label {
+    font-weight: bold;
+    color: #333;
+}
+
+/* Input fields */
+.vertical_form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+/* Input focus effect */
+.vertical_form input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+/* Button container */
+.button_group {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+/* Common button styling */
+.button_group button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* Login button */
+.login_btn {
+    background-color: #007bff;
+    color: white;
+}
+
+.login_btn:hover {
+    background-color: #0056b3;
+}
+
+/* Reset button */
+.reset_btn {
+    background-color: #e0e0e0;
+    color: #333;
+}
+
+.reset_btn:hover {
+    background-color: #c6c6c6;
+}
+
+/* New user section */
+.parent h3 {
+    margin-top: 22px;
+    font-size: 17px;
+    color: #444;
+    text-align: center;
+}
+
+/* Register link */
+.parent a {
+    display: block;
+    margin-top: 8px;
+    text-align: center;
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.parent a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* Responsive design */
+@media (max-width: 450px) {
+    .parent {
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}
