@@ -37,7 +37,16 @@ public class User {
     @Column(name = "updated_at")
     private Instant updated_at;
 
+    public User() {
+    }
 
+    public User(String name, String email, String number, String passwordHash, String address) {
+        this.name = name;
+        this.email = email;
+        this.number = number;
+        this.passwordHash = passwordHash;
+        this.address = address;
+    }
     public Long getId() {return this.id;};
     public void setId(Long id) {this.id = id;};
 
