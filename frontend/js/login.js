@@ -1,5 +1,7 @@
 const API_BASE_URL = window.location.port === "8080" ? "" : "http://localhost:8080";
 const LOGIN_ENDPOINT = `${API_BASE_URL}/api/users/login`;
+// Target page to redirect to after a successful login
+const INVENTORY_REDIRECT_URL = "./inventory_system.html";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -134,8 +136,8 @@ formEl.addEventListener("submit", async (event) => {
         }
 
         localStorage.setItem("loggedInUser", JSON.stringify(data));
-        const displayName = data?.name || data?.email || "User";
-        showStatus(`Welcome back, ${displayName}! Signed in successfully.`, "success");
+        // Redirect immediately to the inventory system page once login succeeds
+        window.location.href = INVENTORY_REDIRECT_URL;
     } catch (error) {
         showStatus(
             "Unable to reach the server. Make sure the backend service is running on port 8080.",

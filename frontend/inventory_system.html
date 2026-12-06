@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory System | Blinkit Inventory</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/inventory_system.css">
+</head>
+<body>
+    <div class="outer_wave_bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
+            <path d="M0 620C280 510 540 730 860 600C1140 486 1310 560 1440 490V900H0V620Z" fill="rgba(255,255,255,0.06)"/>
+            <path d="M0 180C320 260 610 90 980 210C1210 285 1340 230 1440 160V0H0V180Z" fill="rgba(255,255,255,0.05)"/>
+        </svg>
+    </div>
+
+    <div class="dashboard_wrapper">
+        <!-- Top Navigation / Header -->
+        <header class="top_bar">
+            <div class="brand_group">
+                <svg class="brand_logo_svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <rect x="2" y="2" width="28" height="28" rx="8" stroke="rgba(255,255,255,0.9)" stroke-width="2"/>
+                    <path d="M10 16L14.5 20.5L22.5 11.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div>
+                    <h1 class="brand_title">Blinkit Inventory System</h1>
+                    <p class="brand_subtitle">Manage stock, categories, pricing &amp; deletions</p>
+                </div>
+            </div>
+            <div class="header_actions">
+                <a href="./login.html" class="logout_link">Sign Out</a>
+            </div>
+        </header>
+
+        <main class="inventory_grid">
+            <!-- 1) & 3) Add New Item Card (Item Name, Quantity, Category, Price) -->
+            <section class="card add_item_card" aria-labelledby="add_item_heading">
+                <div class="card_header">
+                    <h2 id="add_item_heading">Add New Item</h2>
+                    <p>Enter product details to add stock to your inventory.</p>
+                </div>
+
+                <form id="add_item_form" class="inventory_form" novalidate>
+                    <div class="form_group">
+                        <label for="item_name">Item Name</label>
+                        <div class="input_underline_wrap">
+                            <input
+                                type="text"
+                                id="item_name"
+                                name="itemName"
+                                placeholder="e.g., Amul Gold Milk 1L"
+                                required
+                            >
+                            <span class="input_gradient_line" aria-hidden="true"></span>
+                        </div>
+                    </div>
+
+                    <div class="form_row_two">
+                        <div class="form_group">
+                            <label for="item_quantity">Quantity</label>
+                            <div class="input_underline_wrap">
+                                <input
+                                    type="number"
+                                    id="item_quantity"
+                                    name="quantity"
+                                    placeholder="e.g., 50"
+                                    min="1"
+                                    step="1"
+                                    required
+                                >
+                                <span class="input_gradient_line" aria-hidden="true"></span>
+                            </div>
+                        </div>
+
+                        <div class="form_group">
+                            <label for="item_price">Price (&#8377;)</label>
+                            <div class="input_underline_wrap">
+                                <input
+                                    type="number"
+                                    id="item_price"
+                                    name="price"
+                                    placeholder="e.g., 66.00"
+                                    min="0"
+                                    step="0.01"
+                                    required
+                                >
+                                <span class="input_gradient_line" aria-hidden="true"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form_group">
+                        <label for="item_category">Category</label>
+                        <div class="input_underline_wrap">
+                            <select id="item_category" name="category" required>
+                                <option value="" disabled selected>Select a category</option>
+                                <option value="Dairy &amp; Bakery">Dairy &amp; Bakery</option>
+                                <option value="Fruits &amp; Vegetables">Fruits &amp; Vegetables</option>
+                                <option value="Snacks &amp; Beverages">Snacks &amp; Beverages</option>
+                                <option value="Groceries &amp; Staples">Groceries &amp; Staples</option>
+                                <option value="Personal Care">Personal Care</option>
+                                <option value="Household">Household</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span class="input_gradient_line" aria-hidden="true"></span>
+                        </div>
+                    </div>
+
+                    <div class="button_group">
+                        <button type="submit" id="add_item_btn" class="primary_btn">
+                            Add Item
+                        </button>
+                        <button type="reset" class="reset_btn">
+                            Clear Form
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- 2), 4), 5) Inventory List: Search by Category, Select Checkboxes, Delete Quantity -->
+            <section class="card inventory_list_card" aria-labelledby="inventory_list_heading">
+                <div class="card_header list_header_row">
+                    <div>
+                        <h2 id="inventory_list_heading">Inventory Items</h2>
+                        <p>Filter by category, select items, or remove a specific quantity.</p>
+                    </div>
+                </div>
+
+                <!-- 2) Search Product by Category -->
+                <form id="search_category_form" class="search_bar" role="search">
+                    <div class="search_field_group">
+                        <label for="search_category">Search by Category</label>
+                        <select id="search_category" name="searchCategory">
+                            <option value="all">All Categories</option>
+                            <option value="Dairy &amp; Bakery">Dairy &amp; Bakery</option>
+                            <option value="Fruits &amp; Vegetables">Fruits &amp; Vegetables</option>
+                            <option value="Snacks &amp; Beverages">Snacks &amp; Beverages</option>
+                            <option value="Groceries &amp; Staples">Groceries &amp; Staples</option>
+                            <option value="Personal Care">Personal Care</option>
+                            <option value="Household">Household</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="search_actions">
+                        <button type="submit" id="search_category_btn" class="secondary_btn">
+                            Search
+                        </button>
+                        <button type="reset" id="reset_search_btn" class="ghost_btn">
+                            Show All
+                        </button>
+                    </div>
+                </form>
+
+                <!-- 5) Selection Checkpoint Toolbar -->
+                <div class="selection_toolbar">
+                    <label class="checkbox_label">
+                        <input type="checkbox" id="select_all_items" aria-label="Select all items">
+                        <span>Select All Items</span>
+                    </label>
+                    <button type="button" id="delete_selected_btn" class="danger_outline_btn">
+                        Delete Selected
+                    </button>
+                </div>
+
+                <!-- Inventory Table with Checkboxes & Quantity-to-Delete Controls -->
+                <div class="table_responsive">
+                    <table class="inventory_table">
+                        <thead>
+                            <tr>
+                                <th class="col_check">Select</th>
+                                <th>Item Name</th>
+                                <th>Category</th>
+                                <th>Total Qty</th>
+                                <th>Price</th>
+                                <th class="col_delete">Delete Quantity</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory_table_body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
