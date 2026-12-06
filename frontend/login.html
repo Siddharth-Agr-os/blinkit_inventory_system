@@ -6,6 +6,62 @@
     <title>Sign In | Blinkit Inventory System</title>
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/login.css">
+    <style>
+        .form_status {
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 13.5px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            border: 1px solid transparent;
+        }
+        .form_status.status_error {
+            background-color: #FEF3F2;
+            color: #D92D20;
+            border-color: #FECDCA;
+        }
+        .form_status.status_success {
+            background-color: #ECFDF3;
+            color: #067647;
+            border-color: #ABEFC6;
+        }
+        .form_group input.input_invalid {
+            border-bottom-color: #D92D20;
+        }
+        .form_group input.input_invalid + .input_gradient_line {
+            background: #D92D20;
+        }
+        .password_wrapper input {
+            padding-right: 54px;
+        }
+        .toggle_password_btn {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 6px;
+            cursor: pointer;
+            transition: color 0.15s ease;
+        }
+        .toggle_password_btn:hover {
+            color: var(--accent-purple);
+        }
+        .field_error {
+            font-size: 12px;
+            color: #D92D20;
+            min-height: 0;
+        }
+        .login_btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+    </style>
 </head>
 <body>
     <div class="outer_wave_bg" aria-hidden="true">
@@ -62,7 +118,9 @@
                     <h1 id="login_heading">Sign In</h1>
                 </header>
 
-                <form action="" class="vertical_form" method="post">
+                <div id="form_status" class="form_status" role="alert" aria-live="polite" hidden></div>
+
+                <form class="vertical_form" id="login_form" novalidate>
                     <div class="form_group">
                         <label for="email_id">Email ID</label>
                         <div class="input_underline_wrap">
@@ -71,36 +129,49 @@
                                 id="email_id"
                                 name="email"
                                 placeholder="Enter your email address"
+                                minlength="2"
+                                maxlength="120"
                                 autocomplete="email"
                                 required
                             >
                             <span class="input_gradient_line" aria-hidden="true"></span>
                         </div>
+                        <span class="field_error" id="error_email" aria-live="polite"></span>
                     </div>
 
                     <div class="form_group">
                         <label for="pass">Password</label>
-                        <div class="input_underline_wrap">
+                        <div class="input_underline_wrap password_wrapper">
                             <input
                                 type="password"
                                 id="pass"
-                                name="password"
+                                name="passwordHash"
                                 placeholder="Enter your password"
                                 autocomplete="current-password"
                                 required
                             >
                             <span class="input_gradient_line" aria-hidden="true"></span>
+                            <button
+                                type="button"
+                                id="toggle_password"
+                                class="toggle_password_btn"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                            >
+                                Show
+                            </button>
                         </div>
+                        <span class="field_error" id="error_passwordHash" aria-live="polite"></span>
                     </div>
 
                     <div class="button_group">
-                        <button type="submit" class="login_btn">
-                            <span>SIGN IN</span>
+                        <button type="submit" id="login_btn" class="login_btn">
+                            <span class="btn_label">SIGN IN</span>
                             <svg class="btn_chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="m9 18 6-6-6-6"/>
                             </svg>
                         </button>
-                        <button type="reset" class="reset_btn">
+                        <button type="reset" id="reset_btn" class="reset_btn">
                             Reset
                         </button>
                     </div>
@@ -113,5 +184,6 @@
             </section>
         </div>
     </main>
+    <script src="./js/login.js"></script>
 </body>
 </html>

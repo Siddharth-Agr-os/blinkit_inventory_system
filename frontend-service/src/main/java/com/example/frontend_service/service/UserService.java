@@ -12,17 +12,16 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Optional;
-
 @Service
 public class UserService {
     public final UserRepository userRepository;
     public final PasswordEncoder passwordEncoder;
 
     public UserService(UserRepository userRepository) {
-        this.userRepository =userRepository;
+        this.userRepository = userRepository;
         this.passwordEncoder = new BCryptPasswordEncoder();
     }
+
     @Transactional
     public UserRegisterResponse registerUser(UserRegisterRequest request) {
         String normalizedEmail = request.email().trim().toLowerCase();
@@ -41,8 +40,7 @@ public class UserService {
                 normalizedEmail,
                 normalizedNumber,
                 passwordEncoder.encode(request.passwordHash()),
-                request.address().trim()
-        );
+                request.address().trim());
         User response = userRepository.save(user);
         return UserRegisterResponse.fromEntity(response);
     }
