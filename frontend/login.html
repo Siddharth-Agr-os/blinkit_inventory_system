@@ -1,32 +1,117 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <title>Sign In | Blinkit Inventory System</title>
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/login.css">
 </head>
 <body>
-    <h1>Login</h1>
-    <div class="parent">
-        <form action="" class="vertical_form" method="post">
-            <label for="email_id">Email ID:</label>
-            <input type="email" id="email_id" name="email" required>
-            <label for="pass">Password:</label>
-            <input type="password" id="pass" name="password" required>
-            <div class="button_group">
-                <button type="submit" class="login_btn">
-                    Login
-                </button>
-                <button type="reset" class="reset_btn">
-                    Reset
-                </button>
-            </div>
-        </form>
-        <h3>New User</h3>
-        <a href="./index.html">Register!</a>
+    <div class="outer_wave_bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
+            <path d="M0 620C280 510 540 730 860 600C1140 486 1310 560 1440 490V900H0V620Z" fill="rgba(255,255,255,0.06)"/>
+            <path d="M0 180C320 260 610 90 980 210C1210 285 1340 230 1440 160V0H0V180Z" fill="rgba(255,255,255,0.05)"/>
+        </svg>
     </div>
+
+    <main class="page_wrapper">
+        <div class="split_card">
+            <!-- Left Column: Branded Welcome Panel -->
+            <aside class="welcome_panel" aria-hidden="true">
+                <svg class="welcome_waves" viewBox="0 0 500 600" preserveAspectRatio="none" fill="none">
+                    <path d="M-40 410C110 310 250 480 540 360V640H-40V410Z" fill="url(#waveGrad1)" opacity="0.35"/>
+                    <path d="M-40 490C140 410 310 560 540 450V640H-40V490Z" fill="url(#waveGrad2)" opacity="0.4"/>
+                    <defs>
+                        <linearGradient id="waveGrad1" x1="0" y1="350" x2="500" y2="600" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#3B5BFD"/>
+                            <stop offset="1" stop-color="#8A2BE2"/>
+                        </linearGradient>
+                        <linearGradient id="waveGrad2" x1="0" y1="450" x2="500" y2="620" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#8A2BE2"/>
+                            <stop offset="1" stop-color="#3B5BFD"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+
+                <span class="floating_orb orb_cyan"></span>
+                <span class="floating_orb orb_magenta"></span>
+                <span class="floating_orb orb_small"></span>
+
+                <div class="brand_top">
+                    <svg class="brand_logo_svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect x="2" y="2" width="28" height="28" rx="8" stroke="rgba(255,255,255,0.85)" stroke-width="2"/>
+                        <path d="M10 16L14.5 20.5L22.5 11.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="brand_title">Blinkit Inventory</span>
+                </div>
+
+                <div class="welcome_center">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to continue access</p>
+                </div>
+
+                <div class="welcome_footer">
+                    <span>Blinkit Inventory Management</span>
+                </div>
+            </aside>
+
+            <!-- Right Column: Sign In Form Area -->
+            <section class="parent form_panel" aria-labelledby="login_heading">
+                <header class="form_header">
+                    <h1 id="login_heading">Sign In</h1>
+                </header>
+
+                <form action="" class="vertical_form" method="post">
+                    <div class="form_group">
+                        <label for="email_id">Email ID</label>
+                        <div class="input_underline_wrap">
+                            <input
+                                type="email"
+                                id="email_id"
+                                name="email"
+                                placeholder="Enter your email address"
+                                autocomplete="email"
+                                required
+                            >
+                            <span class="input_gradient_line" aria-hidden="true"></span>
+                        </div>
+                    </div>
+
+                    <div class="form_group">
+                        <label for="pass">Password</label>
+                        <div class="input_underline_wrap">
+                            <input
+                                type="password"
+                                id="pass"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+                            <span class="input_gradient_line" aria-hidden="true"></span>
+                        </div>
+                    </div>
+
+                    <div class="button_group">
+                        <button type="submit" class="login_btn">
+                            <span>SIGN IN</span>
+                            <svg class="btn_chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m9 18 6-6-6-6"/>
+                            </svg>
+                        </button>
+                        <button type="reset" class="reset_btn">
+                            Reset
+                        </button>
+                    </div>
+                </form>
+
+                <footer class="form_footer">
+                    <h3>New User?</h3>
+                    <a href="./index.html">Register!</a>
+                </footer>
+            </section>
+        </div>
+    </main>
 </body>
 </html>

@@ -1,43 +1,183 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register</title>
-    <link rel="stylesheet" href="./css/register.css">
+    <title>Sign Up | Blinkit Inventory System</title>
     <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/register.css">
 </head>
 <body>
-    <h1>Create Account</h1>
-    <div class="parent">
-        <form class="vertical_form" method="post" id="registeration_form">
-            <label for="name">Name:</label>
-            <input type="text" id="name" name="name" required>
-            <label for="email_id">Email Id:</label>
-            <input type="email" id="email_id" name="email" required>
-            <label for="phone_n">Phone Number:</label>
-            <input type="tel" id="phone_n" name="phone" required>
-            <label for="pass">Password:</label>
-            <input type="password" id="pass" name="password" required>
-            <label for="address">Address:</label>
-            <textarea name="address" id="address"
-                placeholder="Enter your complete address here"
-                required></textarea>
-            <div class="button_group">
-                <button type="submit" class="submit_btn">
-                    Create Account
-                </button>
-                <button type="reset" class="reset_btn">
-                    Reset
-                </button>
-            </div>
-        </form>
-        <h2>Already a user??</h2>
-        <a href="./login.html">Login</a>
+    <div class="outer_wave_bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
+            <path d="M0 620C280 510 540 730 860 600C1140 486 1310 560 1440 490V900H0V620Z" fill="rgba(255,255,255,0.06)"/>
+            <path d="M0 180C320 260 610 90 980 210C1210 285 1340 230 1440 160V0H0V180Z" fill="rgba(255,255,255,0.05)"/>
+        </svg>
     </div>
 
-    <!-- Adding the java script file!! -->
+    <main class="page_wrapper">
+        <div class="split_card">
+            <!-- Left Column: Branded Welcome Panel -->
+            <aside class="welcome_panel" aria-hidden="true">
+                <svg class="welcome_waves" viewBox="0 0 500 650" preserveAspectRatio="none" fill="none">
+                    <path d="M-40 450C110 350 250 520 540 400V680H-40V450Z" fill="url(#regWaveGrad1)" opacity="0.35"/>
+                    <path d="M-40 530C140 450 310 600 540 490V680H-40V530Z" fill="url(#regWaveGrad2)" opacity="0.4"/>
+                    <defs>
+                        <linearGradient id="regWaveGrad1" x1="0" y1="390" x2="500" y2="640" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#3B5BFD"/>
+                            <stop offset="1" stop-color="#8A2BE2"/>
+                        </linearGradient>
+                        <linearGradient id="regWaveGrad2" x1="0" y1="490" x2="500" y2="660" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#8A2BE2"/>
+                            <stop offset="1" stop-color="#3B5BFD"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+
+                <span class="floating_orb orb_cyan"></span>
+                <span class="floating_orb orb_magenta"></span>
+                <span class="floating_orb orb_small"></span>
+
+                <div class="brand_top">
+                    <svg class="brand_logo_svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect x="2" y="2" width="28" height="28" rx="8" stroke="rgba(255,255,255,0.85)" stroke-width="2"/>
+                        <path d="M10 16L14.5 20.5L22.5 11.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="brand_title">Blinkit Inventory</span>
+                </div>
+
+                <div class="welcome_center">
+                    <h2>Create Account</h2>
+                    <p>Register to get started</p>
+                </div>
+
+                <div class="welcome_footer">
+                    <span>Blinkit Inventory Management</span>
+                </div>
+            </aside>
+
+            <!-- Right Column: Registration Form Area -->
+            <section class="parent form_panel" aria-labelledby="register_heading">
+                <header class="form_header">
+                    <h1 id="register_heading">Sign Up</h1>
+                </header>
+
+                <div id="form_status" class="form_status" role="alert" aria-live="polite" hidden></div>
+
+                <form class="vertical_form" id="registration_form" novalidate>
+                    <div class="form_group">
+                        <label for="name">Full Name</label>
+                        <div class="input_underline_wrap">
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Enter your full name"
+                                minlength="2"
+                                maxlength="120"
+                                autocomplete="name"
+                                required
+                            >
+                            <span class="input_gradient_line" aria-hidden="true"></span>
+                        </div>
+                        <span class="field_error" id="error_name" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form_group">
+                        <label for="email_id">Email ID</label>
+                        <div class="input_underline_wrap">
+                            <input
+                                type="email"
+                                id="email_id"
+                                name="email"
+                                placeholder="you@example.com"
+                                minlength="2"
+                                maxlength="200"
+                                autocomplete="email"
+                                required
+                            >
+                            <span class="input_gradient_line" aria-hidden="true"></span>
+                        </div>
+                        <span class="field_error" id="error_email" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form_group">
+                        <label for="phone_n">Phone Number</label>
+                        <div class="input_underline_wrap">
+                            <input
+                                type="tel"
+                                id="phone_n"
+                                name="number"
+                                placeholder="+91 9876543210 or 9876543210"
+                                minlength="2"
+                                maxlength="20"
+                                autocomplete="tel"
+                                required
+                            >
+                            <span class="input_gradient_line" aria-hidden="true"></span>
+                        </div>
+                        <span class="field_hint">10 digits, with optional country code</span>
+                        <span class="field_error" id="error_number" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form_group">
+                        <label for="pass">Password</label>
+                        <div class="input_underline_wrap password_wrapper">
+                            <input
+                                type="password"
+                                id="pass"
+                                name="passwordHash"
+                                placeholder="Create a strong password"
+                                autocomplete="new-password"
+                                required
+                            >
+                            <span class="input_gradient_line" aria-hidden="true"></span>
+                            <button
+                                type="button"
+                                id="toggle_password"
+                                class="toggle_password_btn"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                            >
+                                Show
+                            </button>
+                        </div>
+                        <span class="field_error" id="error_passwordHash" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form_group">
+                        <label for="address">Address</label>
+                        <div class="input_underline_wrap">
+                            <textarea
+                                name="address"
+                                id="address"
+                                placeholder="Enter your complete address"
+                                autocomplete="street-address"
+                                required
+                            ></textarea>
+                            <span class="input_gradient_line" aria-hidden="true"></span>
+                        </div>
+                        <span class="field_error" id="error_address" aria-live="polite"></span>
+                    </div>
+
+                    <div class="button_group">
+                        <button type="submit" id="submit_btn" class="submit_btn">
+                            Create Account
+                        </button>
+                        <button type="reset" id="reset_btn" class="reset_btn">
+                            Reset
+                        </button>
+                    </div>
+                </form>
+
+                <footer class="form_footer">
+                    <span>Already have an account?</span>
+                    <a href="./login.html">Sign In</a>
+                </footer>
+            </section>
+        </div>
+    </main>
+
     <script src="./js/main.js"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@ package com.example.frontend_service.dto;
 
 import jakarta.validation.constraints.*;
 
-public record UserRequest(
+public record UserRegisterRequest(
     @NotBlank(message = "Name Field is required!!")
     @Size(min = 2, max = 120)
     String name,
