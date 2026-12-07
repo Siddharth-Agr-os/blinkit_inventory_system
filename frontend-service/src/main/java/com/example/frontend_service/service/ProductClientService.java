@@ -1,5 +1,6 @@
 package com.example.frontend_service.service;
 
+import com.example.frontend_service.entity.User;
 import com.example.frontend_service.repository.UserRepository;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -36,9 +37,13 @@ public class ProductClientService {
     }
 
     public ResponseEntity<String> createProduct(Long userId, String requestBody) {
-        verifyUser(userId);
+        // Fetch the user so we can both verify existence and forward their email for item-added notifications
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("User does not exist!!"));
         return restClient.post()
                 .header("X-User-Id", String.valueOf(userId))
+                // Forward X-User-Email to inventory-service for notification-service
+                .header("X-User-Email", user.getEmail())
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(requestBody)
                 .retrieve()

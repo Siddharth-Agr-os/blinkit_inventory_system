@@ -23,9 +23,12 @@ public class ProductsController {
     @PostMapping
     public ResponseEntity<ProductResponse> addProduct(
             @RequestHeader("X-User-Id") Long userId,
+            // Added X-User-Email header so the controller can pass the user's email to ProductService for notifications
+            @RequestHeader(value = "X-User-Email", required = false) String userEmail,
             @Valid @RequestBody ProductRequest request
             ) {
-        ProductResponse response = productService.createProduct(userId, request);
+        // Pass userEmail alongside userId and request to trigger item-added email notification
+        ProductResponse response = productService.createProduct(userId, userEmail, request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 

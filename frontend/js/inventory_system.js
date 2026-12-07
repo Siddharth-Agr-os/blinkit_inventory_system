@@ -93,6 +93,9 @@ function loadLoggedInUser() {
         userAvatarEl.textContent = displayName.charAt(0).toUpperCase();
 
         if (user?.id === undefined || user?.id === null || Number.isNaN(Number(user.id))) {
+            userNameEl.textContent = "Not signed in";
+            userEmailEl.textContent = "";
+            userAvatarEl.textContent = "?";
             return null;
         }
         return user;
@@ -105,10 +108,14 @@ function loadLoggedInUser() {
     }
 }
 
-function getAuthHeaders(includeJson = false) {
+function getAuthHeaders(includeJson = false, includeEmail = false) {
     const headers = {
         "X-User-Id": String(currentUser.id),
     };
+    // Include X-User-Email on product creation so inventory-service can send item-added email notifications
+    if (includeEmail && currentUser?.email) {
+        headers["X-User-Email"] = String(currentUser.email).trim();
+    }
     if (includeJson) {
         headers["Content-Type"] = "application/json";
     }
@@ -129,11 +136,15 @@ function extractErrorMessage(data, fallbackMessage) {
     if (!data) return fallbackMessage;
     if (typeof data === "string") return data;
     if (data.message) return data.message;
-    if (data.error) return data.error;
     if (data.fieldError && typeof data.fieldError === "object") {
         const firstMsg = Object.values(data.fieldError)[0];
         if (firstMsg) return String(firstMsg);
     }
+    if (Array.isArray(data.errors) && data.errors.length > 0) {
+        const firstErr = data.errors[0]?.defaultMessage || data.errors[0]?.message;
+        if (firstErr) return String(firstErr);
+    }
+    if (data.error) return data.error;
     return fallbackMessage;
 }
 
@@ -298,7 +309,7 @@ async function handleAddItem(event) {
     try {
         const response = await fetch(`${INVENTORY_API_BASE_URL}`, {
             method: "POST",
-            headers: getAuthHeaders(true),
+            headers: getAuthHeaders(true, true),
             body: JSON.stringify({ name, category, quantity, price }),
         });
 

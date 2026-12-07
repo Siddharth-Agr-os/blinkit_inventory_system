@@ -1,24 +1,38 @@
 package com.example.inventory_service.service;
 
 
+import com.example.inventory_service.dto.ItemAddNotificationRequest;
 import com.example.inventory_service.dto.ProductRequest;
 import com.example.inventory_service.dto.ProductResponse;
 import com.example.inventory_service.entity.Products;
 import com.example.inventory_service.repository.ProductRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+// Replaced java.util.logging.Logger with org.slf4j.Logger to match LoggerFactory.getLogger
 
 @Service
 public class ProductService {
+    private static final Logger log = LoggerFactory.getLogger(ProductService.class);
     private final ProductRepository productRepository;
-    public ProductService(ProductRepository productRepository) {
+    private final NotificationClientService notificationClientService;
+    public ProductService(ProductRepository productRepository, NotificationClientService notificationClientService) {
         this.productRepository = productRepository;
+        this.notificationClientService = notificationClientService;
     }
 
+    // Overloaded createProduct to preserve backward compatibility when recipientEmail is not supplied
     @Transactional
     public ProductResponse createProduct(Long userId, ProductRequest request) {
+        return createProduct(userId, null, request);
+    }
+
+    // Updated createProduct to accept recipientEmail and trigger ItemAddNotificationRequest via NotificationClientService
+    @Transactional
+    public ProductResponse createProduct(Long userId, String recipientEmail, ProductRequest request) {
         if (productRepository.existsByNameIgnoreCaseAndUserId(request.name(), userId)) {
             throw new IllegalArgumentException("You already have this product");
         }
@@ -30,6 +44,28 @@ public class ProductService {
                 request.price()
         );
         Products response = productRepository.save(product);
+
+        // Build and send the item-added notification when a valid recipient email is provided
+        if (recipientEmail != null && !recipientEmail.isBlank()) {
+            ItemAddNotificationRequest notificationRequest = new ItemAddNotificationRequest(
+                    recipientEmail.trim(),
+                    response.getName(),
+                    response.getCategory(),
+                    response.getPrice(),
+                    response.getQuantity()
+            );
+            try {
+                // Call notification-service; catch errors so notification failure does not roll back product creation
+                notificationClientService.mailSender(notificationRequest);
+            } catch (Exception ex) {
+                log.error("Failed to send item-added notification for product {} to {}: {}",
+                        response.getId(), recipientEmail, ex.getMessage());
+            }
+        } else {
+            log.warn("Skipping item-added notification for product {}: X-User-Email header was not provided",
+                    response.getId());
+        }
+
         return ProductResponse.fromEntity(response);
     }
 
