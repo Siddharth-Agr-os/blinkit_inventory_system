@@ -19,6 +19,10 @@ public class Products {
     private Long id;
 
     @NonNull
+    @Column(name = "user_id", nullable = false)
+    private Long userId;
+
+    @NonNull
     @Column(name = "name", nullable = false)
     private String name;
 

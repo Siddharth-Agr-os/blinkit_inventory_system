@@ -29,7 +29,15 @@
                 </div>
             </div>
             <div class="header_actions">
-                <a href="./login.html" class="logout_link">Sign Out</a>
+                <div class="user_info_badge" id="current_user_badge" aria-live="polite">
+                    <span class="user_avatar" id="user_avatar_initial" aria-hidden="true">?</span>
+                    <div class="user_details">
+                        <span class="user_label">Logged in as</span>
+                        <span class="user_name" id="logged_in_user_name">Guest</span>
+                        <span class="user_email" id="logged_in_user_email"></span>
+                    </div>
+                </div>
+                <a href="./login.html" id="sign_out_btn" class="logout_link">Sign Out</a>
             </div>
         </header>
 
@@ -182,5 +190,6 @@
             </section>
         </main>
     </div>
+    <script src="./js/inventory_system.js"></script>
 </body>
 </html>
