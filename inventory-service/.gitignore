@@ -35,3 +35,6 @@ build/
 
 ### adding environment file to git ignore 
 /src/main/resources/.env
+
+
+**/src/main/resources/application.properties
