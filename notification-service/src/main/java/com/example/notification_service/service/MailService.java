@@ -2,9 +2,6 @@ package com.example.notification_service.service;
 
 
 import com.example.notification_service.dto.ItemAddNotificationRequest;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.MailException;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
@@ -12,12 +9,11 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class MailService {
-    private static final Logger log = LoggerFactory.getLogger(MailService.class);
     private final JavaMailSender mailSender;
     private final String senderEmail;
-    public MailService(JavaMailSender mailSender, @Value("${spring.mail.username}") String senderEmail) {
+    public MailService(JavaMailSender mailSender) {
         this.mailSender = mailSender;
-        this.senderEmail = senderEmail;
+        this.senderEmail = "siddharth07agrawal@gmail.com";
     }
 
     private String buildEmailBody(ItemAddNotificationRequest request) {
@@ -33,9 +29,9 @@ public class MailService {
 
         try {
             mailSender.send(message);
-            log.info("Inventory notification email sent to {}", request.recipientEmail());
+            System.out.println("Inventory Notification is sent successfully to: " + request.recipientEmail());
         } catch (MailException ex) {
-            log.error("Failed to send notification email to {}: {}", request.recipientEmail(), ex.getMessage());
+            System.err.println("Failed to send notification email: " + ex.getMessage());
         }
     }
 }

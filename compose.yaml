@@ -1,0 +1,43 @@
+services:
+  database:
+    image: postgres:18-alpine
+    ports:
+      - "5433:5432"
+    env_file:
+      - ./inventory-service/.env
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+  frontend-service:
+    build: ./frontend-service
+    ports:
+      - "8080:8080"
+    env_file:
+      - ./frontend-service/.env
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/inventory_management
+      SPRING_DATASOURCE_USERNAME: postgres
+    depends_on:
+      - database
+
+  inventory-service:
+    build: ./inventory-service
+    ports:
+      - "8081:8081"
+    env_file:
+      - ./inventory-service/.env
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/inventory_management
+      SPRING_DATASOURCE_USERNAME: postgres
+    depends_on:
+      - database
+
+  notification-service:
+    build: ./notification-service
+    ports:
+      - "8082:8082"
+    env_file:
+      - ./notification-service/.env
+
+volumes:
+  postgres_data:
