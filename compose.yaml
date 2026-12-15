@@ -19,6 +19,7 @@ services:
       SPRING_DATASOURCE_USERNAME: postgres
     depends_on:
       - database
+      - rabbitmq
 
   inventory-service:
     build: ./inventory-service
@@ -31,6 +32,18 @@ services:
       SPRING_DATASOURCE_USERNAME: postgres
     depends_on:
       - database
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: frontend-rabbitmq
+    restart: unless-stopped
+
+    env_file:
+      - ./frontend-service/.env
+
+    ports:
+      - "5672:5672"
+      - "15672:15672"
 
   notification-service:
     build: ./notification-service
